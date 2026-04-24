@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flourish → LinkedIn Wrapper</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 24px; color: #333; }
+    h1 { font-size: 1.4rem; margin-bottom: 8px; }
+    p { color: #666; margin-bottom: 24px; line-height: 1.6; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; margin-bottom: 16px; box-sizing: border-box; }
+    button { background: #0a66c2; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #004182; }
+    #output { margin-top: 24px; padding: 16px; background: #f5f5f5; border-radius: 6px; word-break: break-all; display: none; }
+    #output a { color: #0a66c2; }
+    .note { font-size: 0.8rem; color: #999; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Flourish → LinkedIn Wrapper</h1>
+  <p>Paste your Flourish visualization ID below to generate a LinkedIn-embeddable link with proper responsive sizing.</p>
+
+  <label>Flourish Visualization ID</label>
+  <input type="text" id="vizId" placeholder="e.g. 2038977" />
+
+  <label>Aspect Ratio</label>
+  <select id="aspect">
+    <option value="0.5625">16:9 — wide charts, bar races (default)</option>
+    <option value="0.625">8:5 — slightly taller charts</option>
+    <option value="0.75">4:3 — maps, scatter plots</option>
+    <option value="0.5">2:1 — very wide maps</option>
+    <option value="1">1:1 — square</option>
+  </select>
+
+  <button onclick="generate()">Generate Link</button>
+
+  <div id="output">
+    <strong>Paste this URL into your LinkedIn article:</strong><br><br>
+    <a id="link" href="#" target="_blank"></a>
+    <p class="note">You can also preview it by clicking the link above.</p>
+  </div>
+
+  <script>
+    function generate() {
+      const id = document.getElementById('vizId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const aspect = document.getElementById('aspect').value;
+      if (!id) { alert('Please enter a Flourish visualization ID'); return; }
+      const url = `${location.origin}/embed?id=${id}&aspect=${aspect}`;
+      document.getElementById('link').href = url;
+      document.getElementById('link').textContent = url;
+      document.getElementById('output').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
